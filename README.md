@@ -1,35 +1,39 @@
-# Online Shopping Cart Management System
+# Ride Booking System Using Java Collection Framework
 
-A console-based Java application that demonstrates basic shopping cart operations using the **Java Collection Framework**.
+A console-based Java application that demonstrates basic ride booking operations using the **Java Collection Framework**.
 
 ## Project overview
 
-The application lets a customer:
-- View a sample product catalogue.
-- Add products to a shopping cart.
-- Increase or change an item's quantity.
-- Remove an item from the cart.
-- View line totals and the grand total.
-- Display an order summary at checkout.
+The application lets an administrator:
+- Register riders and drivers with unique IDs.
+- Display registered rider and driver details.
+- Accept ride requests and process them in First-In-First-Out (FIFO) order.
+- Assign an available driver using distance and rating priority.
+- Calculate ride fares using a base fare and distance-based rate.
+- Complete rides, record a driver rating, and maintain trip history.
 
-This is an educational, in-memory project. It does not include a database, user login, web interface, inventory synchronisation, or online payment processing.
+This is an educational, in-memory project. It does not include a database, GPS tracking, web or mobile interface, or real online payment processing.
 
 ## Technologies
 
 - Java 17 (JDK 17)
-- `ArrayList` for shopping cart items
-- `HashMap` for product lookup by product ID
+- `HashMap` for rider and driver lookup by ID
+- `Queue` / `LinkedList` for pending ride requests in FIFO order
+- `PriorityQueue` for available-driver selection
+- `ArrayList` for completed ride history
 - Git and GitHub for version control
 
 ## Repository structure
 
 ```text
-online-shopping-cart/
+ride-booking-system/
 ├── src/
-│   ├── Main.java
-│   ├── Product.java
-│   ├── CartItem.java
-│   └── ShoppingCart.java
+│   ├── UserDetails.java
+│   ├── DriverDetails.java
+│   ├── RideBooking.java
+│   ├── FareCalculation.java
+│   ├── PaymentSystem.java
+│   └── MainApplication.java
 ├── .gitignore
 └── README.md
 ```
@@ -49,37 +53,51 @@ From the repository's root directory:
 
 ```bash
 javac -d out src/*.java
-java -cp out Main
+java -cp out MainApplication
 ```
 
 ## Menu
 
 ```text
-1. Display Products
-2. Add Product to Cart
-3. View Shopping Cart
-4. Update Product Quantity
-5. Remove Product from Cart
-6. Checkout and Order Summary
+1. Register Rider
+2. Register Driver
+3. Display Riders
+4. Display Drivers
+5. Request a Ride
+6. Process Next Ride Request
+7. Complete Ride
+8. View Trip History
 0. Exit
 ```
-
-The sample catalogue contains Notebook, Pen, USB Drive, Headphones, Water Bottle, and School Bag.
 
 ## Collection Framework usage
 
 | Collection | Purpose |
 |---|---|
-| `HashMap<Integer, Product>` | Finds products using their unique IDs |
-| `ArrayList<CartItem>` | Stores selected cart items and supports traversal |
+| `HashMap<Integer, UserDetails>` | Stores and finds riders using rider IDs |
+| `HashMap<Integer, DriverDetails>` | Stores and finds drivers using driver IDs |
+| `Queue<RideBooking>` | Maintains pending ride requests in FIFO order |
+| `PriorityQueue<DriverDetails>` | Selects an available driver by pickup distance, then rating |
+| `ArrayList<RideBooking>` | Stores completed rides for trip history |
+
+## Fare calculation
+
+The demonstration fare is calculated as:
+
+```text
+Fare = Base Fare + (Distance × Rate per km)
+Base Fare = Rs. 50
+Rate per km = Rs. 12
+```
 
 ## Notes
 
-- Product and cart data exist only while the program is running.
-- Checkout displays a demo order summary and clears the cart; it does not process a payment.
-- The sample stock values are used for quantity validation.
+- Rider, driver, request, and trip data exist only while the program is running.
+- Driver matching uses the pickup-distance and rating values entered during registration; it does not use live GPS.
+- The payment component displays a demo payment summary only. It does not process real transactions.
+- A driver is returned to the available-driver priority queue after the ride is completed.
 
 ## Author
 
-Donkana Jahnavi  
-Project: Online Shopping Cart Management System Using Java Collection Framework
+Dhulapelli Nikhil (25X01A05AH)  
+Project: Ride Booking System Using Java Collection Framework
